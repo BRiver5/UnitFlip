@@ -1,18 +1,28 @@
 # UnitFlip
 
-**{{TAGLINE}}**
+**Convert anything, instantly.**
 
-{{Один абзац о том, что делает приложение и для кого.}}
+A unit converter for weight, length, volume, and temperature — with a
+conversion history, favorites for quick access, and real usage stats. Fully
+local, no account, no ads.
 
 ## Особенности
 
-- ...
+- 4 категории величин, 22 единицы измерения суммарно.
+- Температура — единственная нелинейная категория, конвертируется корректно
+  через промежуточный Цельсий (чистые функции + юнит-тесты, включая
+  round-trip проверки).
+- История конвертаций и избранные пары единиц для быстрого повторного доступа.
+- Экран Stats: частота по категориям, конвертации за неделю, heatmap
+  активности, самая используемая пара единиц.
+- Настраиваемая точность округления результата.
 
 ## Стек
 
 - Expo SDK 54 + expo-router, TypeScript
 - `expo-sqlite` — вся persistence локально на устройстве, интернет не нужен
-- `expo-notifications` / `expo-haptics` — если приложение их использует
+- `expo-haptics` — тактильный отклик
+- `react-native-reanimated` + `react-native-svg` — графики Stats
 
 ## Запуск
 
@@ -26,14 +36,14 @@ npx expo start
 ## Структура проекта
 
 ```
-app/            expo-router экраны
+app/            expo-router экраны (index, history, stats, settings)
 src/
-  theme/        палитра, типографика, отступы, анимации
-  db/           expo-sqlite схема + миграции
-  data/         доступ к данным (замени items.example.ts)
-  services/     notifications, haptics
-  components/   переиспользуемые UI-примитивы
-  lib/          id, даты
+  theme/        палитра, категориальные цвета, анимации
+  db/           expo-sqlite схема + миграции (conversions, favorites, app_settings)
+  data/         доступ к данным (history.ts, favorites.ts, settings.ts)
+  services/     haptics
+  components/   UnitChips + переиспользуемые UI-примитивы шаблона
+  lib/          convert.ts (конвертация единиц, чистые функции + тесты), id, даты
 tools/          генератор иконок, проверки, rename-скрипт
 ```
 

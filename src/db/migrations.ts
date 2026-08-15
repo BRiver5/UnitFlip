@@ -5,13 +5,34 @@ import type { SQLiteDatabase } from "expo-sqlite";
 // применённой ступени, миграции применяются последовательно от текущего значения.
 const migrations: string[] = [
   `
-  -- Миграция 1 — пример. Замени "items" на реальные сущности приложения
-  -- и удали этот комментарий вместе с примером ниже.
-  CREATE TABLE IF NOT EXISTS items (
+  -- Миграция 1 — история завершённых конвертаций (для Stats и списка
+  -- "Recent") и избранные пары единиц (для быстрого доступа с Home).
+  CREATE TABLE IF NOT EXISTS conversions (
     id TEXT PRIMARY KEY NOT NULL,
-    title TEXT NOT NULL,
+    category TEXT NOT NULL,
+    from_unit TEXT NOT NULL,
+    to_unit TEXT NOT NULL,
+    input_value REAL NOT NULL,
+    output_value REAL NOT NULL,
     created_at TEXT NOT NULL
   );
+
+  CREATE TABLE IF NOT EXISTS favorites (
+    id TEXT PRIMARY KEY NOT NULL,
+    category TEXT NOT NULL,
+    from_unit TEXT NOT NULL,
+    to_unit TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    UNIQUE(category, from_unit, to_unit)
+  );
+
+  -- Единственная строка (id=1) с настройками — сейчас только число знаков
+  -- после запятой в результате.
+  CREATE TABLE IF NOT EXISTS app_settings (
+    id INTEGER PRIMARY KEY CHECK (id = 1),
+    decimals INTEGER NOT NULL DEFAULT 2
+  );
+  INSERT OR IGNORE INTO app_settings (id, decimals) VALUES (1, 2);
   `,
 ];
 
